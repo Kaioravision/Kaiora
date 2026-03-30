@@ -1,0 +1,1037 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>KAÏORA VISION — Sacred Feminine · Journals · Oracle · Books · Guides</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400;1,600&family=Cinzel:wght@400;500;600&family=EB+Garamond:ital,wght@0,400;0,500;1,400;1,500&display=swap" rel="stylesheet">
+<style>
+:root {
+  --night:      #09070D;
+  --deep:       #130D1A;
+  --plum:       #1E1028;
+  --gold:       #C9A84C;
+  --gold-light: #E8C97A;
+  --gold-pale:  #F5E9C8;
+  --rose:       #C8708A;
+  --rose-light: #E8A0B8;
+  --rose-pale:  #FDE8EE;
+  --cream:      #FDF8F2;
+  --warm:       #F7F0E8;
+  --text:       #2A1820;
+  --muted:      #7A6060;
+  --teal:       #2C6E6A;
+  --teal-light: #4A9E9A;
+  --indigo:     #2C3E7A;
+  --violet:     #6B3FA0;
+}
+*, *::before, *::after { margin:0; padding:0; box-sizing:border-box; }
+html { scroll-behavior:smooth; }
+body { font-family:'EB Garamond', Georgia, serif; background:var(--cream); color:var(--text); overflow-x:hidden; }
+
+/* ── LANG BAR ── */
+.lang-bar {
+  position:fixed; top:0; left:0; right:0; z-index:200;
+  background:rgba(9,7,13,0.96); backdrop-filter:blur(16px);
+  border-bottom:1px solid rgba(201,168,76,0.1);
+  display:flex; align-items:center; justify-content:space-between;
+  padding:0.5rem 2rem;
+}
+.lang-brand {
+  font-family:'Cinzel', serif; font-size:0.58rem; letter-spacing:0.45em;
+  color:var(--gold); text-transform:uppercase; text-decoration:none;
+}
+.lang-brand span { color:rgba(245,233,200,0.4); }
+.lang-switcher { display:flex; gap:0.4rem; }
+.lang-btn {
+  font-family:'Cinzel', serif; font-size:0.52rem; letter-spacing:0.2em;
+  padding:0.28rem 0.65rem; border-radius:50px;
+  border:1px solid rgba(201,168,76,0.2); color:rgba(245,233,200,0.35);
+  background:none; cursor:pointer; transition:all 0.2s; text-transform:uppercase;
+}
+.lang-btn.active, .lang-btn:hover { color:var(--gold); border-color:rgba(201,168,76,0.5); background:rgba(201,168,76,0.08); }
+
+/* ── NAV ── */
+.nav {
+  position:fixed; top:30px; left:0; right:0; z-index:150;
+  padding:1rem 2.5rem;
+  display:flex; align-items:center; justify-content:space-between;
+  transition:all 0.4s;
+}
+.nav.scrolled {
+  background:rgba(9,7,13,0.93); backdrop-filter:blur(16px);
+  border-bottom:1px solid rgba(201,168,76,0.08); padding:0.65rem 2.5rem;
+}
+.nav-logo {
+  font-family:'Cinzel', serif; font-size:1rem; font-weight:600;
+  color:#F5EDD5; text-decoration:none; letter-spacing:0.08em;
+}
+.nav-logo .accent { color:var(--gold); }
+.nav-logo .sub {
+  display:block; font-size:0.42rem; letter-spacing:0.5em;
+  color:rgba(245,237,213,0.3); font-weight:400; margin-top:0.15rem;
+}
+.nav-links { display:flex; gap:1.8rem; align-items:center; }
+.nav-link {
+  font-family:'Cinzel', serif; font-size:0.56rem; letter-spacing:0.2em;
+  color:rgba(245,237,213,0.5); text-decoration:none; text-transform:uppercase;
+  transition:color 0.2s; cursor:pointer; background:none; border:none;
+}
+.nav-link:hover { color:var(--gold); }
+.nav-cta {
+  font-family:'Cinzel', serif; font-size:0.56rem; letter-spacing:0.18em;
+  color:var(--night); background:linear-gradient(135deg,var(--gold),var(--gold-light));
+  padding:0.5rem 1.3rem; border-radius:50px; text-decoration:none;
+  text-transform:uppercase; transition:all 0.3s; border:none; cursor:pointer;
+}
+.nav-cta:hover { transform:translateY(-2px); box-shadow:0 6px 20px rgba(201,168,76,0.4); }
+.nav-mobile-btn { display:none; background:none; border:none; cursor:pointer; color:var(--gold); font-size:1.3rem; }
+
+/* ── PAGES ── */
+.page { display:none; }
+.page.active { display:block; }
+
+/* ── SHARED HERO ── */
+.page-hero {
+  background:var(--night); padding:9rem 2rem 5rem;
+  text-align:center; position:relative; overflow:hidden;
+}
+.page-hero::before {
+  content:''; position:absolute; inset:0;
+  background:radial-gradient(ellipse 70% 80% at 50% 0%, #2C1248 0%, transparent 65%);
+}
+.page-hero-inner { position:relative; z-index:1; }
+.page-eyebrow {
+  font-family:'Cinzel', serif; font-size:0.6rem; letter-spacing:0.5em;
+  color:var(--gold); text-transform:uppercase; display:block; margin-bottom:1rem;
+}
+.page-title {
+  font-family:'Cormorant Garamond', serif;
+  font-size:clamp(2.5rem,5vw,4rem); font-weight:300; font-style:italic;
+  color:#F5EDD5; line-height:1.15; margin-bottom:0.5rem;
+}
+.page-title em { color:var(--gold); font-style:normal; }
+.page-title .rose { color:var(--rose); font-style:normal; }
+.page-sub {
+  font-family:'Cinzel', serif; font-size:0.62rem; letter-spacing:0.3em;
+  color:rgba(245,237,213,0.32); margin-bottom:1.5rem;
+}
+
+/* ── BUTTONS ── */
+.btn-gold {
+  font-family:'Cinzel', serif; font-size:0.63rem; letter-spacing:0.22em;
+  color:var(--night); background:linear-gradient(135deg,var(--gold),var(--gold-light));
+  padding:0.95rem 2.2rem; border-radius:50px; text-decoration:none;
+  text-transform:uppercase; transition:all 0.3s; border:none; cursor:pointer; display:inline-block;
+}
+.btn-gold:hover { transform:translateY(-3px); box-shadow:0 10px 30px rgba(201,168,76,0.4); }
+.btn-outline {
+  font-family:'Cinzel', serif; font-size:0.63rem; letter-spacing:0.22em;
+  color:rgba(245,237,213,0.65); background:transparent;
+  border:1px solid rgba(201,168,76,0.3); padding:0.95rem 2.2rem;
+  border-radius:50px; text-decoration:none; text-transform:uppercase;
+  transition:all 0.3s; cursor:pointer; display:inline-block;
+}
+.btn-outline:hover { border-color:var(--gold); color:var(--gold); transform:translateY(-3px); }
+
+/* ── SECTION ── */
+.section-label {
+  font-family:'Cinzel', serif; font-size:0.58rem; letter-spacing:0.45em;
+  color:var(--gold); text-transform:uppercase; text-align:center; display:block; margin-bottom:0.8rem;
+}
+.section-title {
+  font-family:'Cormorant Garamond', serif;
+  font-size:clamp(2rem,4vw,3rem); font-weight:300; text-align:center; line-height:1.2;
+}
+.section-title em { font-style:italic; color:var(--rose); }
+.gold-line { width:60px; height:1px; background:linear-gradient(90deg,transparent,var(--gold),transparent); margin:0.8rem auto 1rem; }
+
+/* ── REVEAL ── */
+.reveal { opacity:0; transform:translateY(24px); transition:opacity 0.7s ease, transform 0.7s ease; }
+.reveal.visible { opacity:1; transform:translateY(0); }
+.rd1{transition-delay:.1s} .rd2{transition-delay:.2s} .rd3{transition-delay:.3s} .rd4{transition-delay:.4s}
+
+/* ════════════════════════════════════
+   HOME
+════════════════════════════════════ */
+.hero {
+  min-height:100vh; background:var(--night);
+  display:flex; align-items:center; justify-content:center;
+  position:relative; overflow:hidden; padding:7rem 2rem 4rem;
+}
+.hero-bg {
+  position:absolute; inset:0;
+  background:
+    radial-gradient(ellipse 90% 70% at 50% -5%, #2C1248 0%, transparent 60%),
+    radial-gradient(ellipse 40% 40% at 85% 80%, rgba(200,112,138,0.1) 0%, transparent 55%),
+    radial-gradient(ellipse 35% 35% at 8% 65%, rgba(44,110,106,0.08) 0%, transparent 55%);
+}
+.stars-field {
+  position:absolute; inset:0;
+  background-image:
+    radial-gradient(1.5px 1.5px at 5% 10%, rgba(255,255,255,0.8) 0%, transparent 100%),
+    radial-gradient(1px 1px at 18% 28%, rgba(255,255,255,0.5) 0%, transparent 100%),
+    radial-gradient(1px 1px at 32% 5%,  rgba(255,255,255,0.6) 0%, transparent 100%),
+    radial-gradient(1px 1px at 48% 42%, rgba(255,255,255,0.3) 0%, transparent 100%),
+    radial-gradient(1.5px 1.5px at 62% 8%,rgba(255,255,255,0.7) 0%, transparent 100%),
+    radial-gradient(1px 1px at 75% 55%, rgba(255,255,255,0.4) 0%, transparent 100%),
+    radial-gradient(1px 1px at 88% 18%, rgba(255,255,255,0.6) 0%, transparent 100%),
+    radial-gradient(1px 1px at 22% 82%, rgba(255,255,255,0.4) 0%, transparent 100%),
+    radial-gradient(1.5px 1.5px at 55% 90%,rgba(255,220,200,0.4) 0%, transparent 100%),
+    radial-gradient(1px 1px at 40% 65%, rgba(255,255,255,0.2) 0%, transparent 100%);
+  animation:twinkle 7s ease-in-out infinite alternate;
+}
+@keyframes twinkle{0%{opacity:0.5}100%{opacity:1}}
+
+.hero-inner {
+  position:relative; z-index:2;
+  display:grid; grid-template-columns:1fr 1fr;
+  gap:4rem; align-items:center;
+  max-width:1100px; margin:0 auto;
+}
+.hero-text { text-align:left; }
+.hero-eyebrow {
+  font-family:'Cinzel', serif; font-size:0.58rem; letter-spacing:0.48em;
+  color:var(--gold); text-transform:uppercase; display:block; margin-bottom:1.2rem;
+  animation:fadeUp 1s ease both;
+}
+.hero-brand {
+  font-family:'Cinzel', serif; font-size:clamp(1.8rem,3.5vw,2.8rem);
+  font-weight:600; color:#F5EDD5; letter-spacing:0.06em;
+  margin-bottom:0.2rem; display:block;
+  animation:fadeUp 1s 0.1s ease both;
+}
+.hero-brand .accent { color:var(--gold); }
+.hero-brand-sub {
+  font-family:'Cormorant Garamond', serif; font-size:clamp(1rem,2vw,1.3rem);
+  font-style:italic; font-weight:300; color:rgba(245,237,213,0.5);
+  display:block; margin-bottom:1.5rem; letter-spacing:0.05em;
+  animation:fadeUp 1s 0.15s ease both;
+}
+.hero-desc {
+  font-size:1.05rem; line-height:1.85;
+  color:rgba(245,237,213,0.6); font-style:italic;
+  max-width:460px; margin-bottom:2rem;
+  animation:fadeUp 1s 0.25s ease both;
+}
+.hero-products {
+  display:flex; gap:0.5rem; flex-wrap:wrap; margin-bottom:2rem;
+  animation:fadeUp 1s 0.3s ease both;
+}
+.hero-product-tag {
+  font-family:'Cinzel', serif; font-size:0.5rem; letter-spacing:0.18em;
+  padding:0.28rem 0.7rem; border-radius:50px;
+  border:1px solid rgba(201,168,76,0.25); color:rgba(245,233,200,0.5);
+  text-transform:uppercase;
+}
+.hero-btns { display:flex; gap:1rem; flex-wrap:wrap; animation:fadeUp 1s 0.38s ease both; }
+
+/* Hero visual */
+.hero-visual { display:flex; flex-direction:column; align-items:center; gap:1.5rem; animation:fadeUp 1s 0.2s ease both; }
+.hero-orb {
+  width:260px; height:260px; border-radius:50%;
+  background:radial-gradient(circle at 35% 35%, #FFF8E7, #E8D5A3 40%, #C9A84C 65%, #5C3D0A);
+  box-shadow:0 0 80px rgba(201,168,76,0.3), 0 0 160px rgba(201,168,76,0.1);
+  animation:orbFloat 6s ease-in-out infinite; position:relative;
+}
+.hero-orb::after {
+  content:''; position:absolute; inset:-18px; border-radius:50%;
+  border:1px solid rgba(201,168,76,0.12);
+  animation:orbRing 6s ease-in-out infinite;
+}
+@keyframes orbFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-14px)}}
+@keyframes orbRing{0%,100%{transform:scale(1);opacity:0.3}50%{transform:scale(1.05);opacity:0.6}}
+
+.hero-mini-products { display:flex; gap:0.75rem; flex-wrap:wrap; justify-content:center; }
+.mini-prod {
+  background:rgba(255,255,255,0.05); border:1px solid rgba(201,168,76,0.18);
+  border-radius:12px; padding:0.8rem 1rem; text-align:center; min-width:90px;
+  transition:all 0.3s; cursor:pointer;
+}
+.mini-prod:hover { background:rgba(255,255,255,0.1); transform:translateY(-3px); }
+.mini-prod .mp-icon { font-size:1.4rem; display:block; margin-bottom:0.3rem; }
+.mini-prod .mp-label { font-family:'Cinzel',serif; font-size:0.45rem; letter-spacing:0.18em; color:var(--gold); text-transform:uppercase; }
+
+@keyframes fadeUp{ from{opacity:0;transform:translateY(22px)} to{opacity:1;transform:translateY(0)} }
+
+/* ── INTRO STRIP ── */
+.intro-strip { background:var(--plum); padding:3.5rem 2rem; text-align:center; position:relative; }
+.intro-strip::before { content:''; position:absolute; inset:0; background:radial-gradient(ellipse 60% 80% at 50% 50%, rgba(44,18,72,0.5) 0%, transparent 70%); }
+.intro-strip p { font-size:1.1rem; line-height:1.9; color:rgba(245,237,213,0.65); font-style:italic; max-width:640px; margin:0 auto; position:relative; z-index:1; }
+
+/* ── COLLECTIONS ── */
+.collections-section { padding:6rem 2rem; background:var(--warm); }
+.collections-grid {
+  display:grid; grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+  gap:1.5rem; max-width:1060px; margin:3rem auto 0;
+}
+.coll-card {
+  border-radius:20px; overflow:hidden; cursor:pointer;
+  transition:transform 0.35s, box-shadow 0.35s;
+  border:1px solid rgba(0,0,0,0.06);
+}
+.coll-card:hover { transform:translateY(-7px); }
+.coll-top { padding:2.5rem 1.8rem; text-align:center; position:relative; overflow:hidden; }
+.coll-top::before { content:''; position:absolute; inset:0; opacity:0.4; }
+.coll-journals .coll-top  { background:linear-gradient(135deg,#13101A,#2C1248); }
+.coll-oracle   .coll-top  { background:linear-gradient(135deg,#0A1628,#1C2951); }
+.coll-books    .coll-top  { background:linear-gradient(135deg,#0A1E1C,#1A3835); }
+.coll-affirmations .coll-top { background:linear-gradient(135deg,#1A0D12,#3D1225); }
+.coll-guides   .coll-top  { background:linear-gradient(135deg,#1E1028,#3D2060); }
+
+.coll-icon { font-size:2.5rem; display:block; margin-bottom:1rem; }
+.coll-label { font-family:'Cinzel',serif; font-size:0.55rem; letter-spacing:0.3em; text-transform:uppercase; margin-bottom:0.4rem; display:block; }
+.coll-journals .coll-label    { color:var(--gold); }
+.coll-oracle .coll-label      { color:#9BAFD4; }
+.coll-books .coll-label       { color:var(--teal-light); }
+.coll-affirmations .coll-label{ color:var(--rose-light); }
+.coll-guides .coll-label      { color:#C8A0E0; }
+
+.coll-title { font-family:'Cormorant Garamond',serif; font-size:1.4rem; font-style:italic; color:#F5EDD5; line-height:1.2; margin-bottom:0.4rem; }
+.coll-count { font-family:'Cinzel',serif; font-size:0.52rem; letter-spacing:0.22em; color:rgba(245,237,213,0.3); }
+.coll-bottom { background:white; padding:1.2rem 1.8rem; display:flex; align-items:center; justify-content:space-between; }
+.coll-bottom p { font-size:0.85rem; color:var(--muted); font-style:italic; }
+.coll-arrow { font-size:1rem; color:var(--gold); }
+.coll-card:hover .coll-arrow { transform:translateX(4px); }
+.coll-arrow { transition:transform 0.2s; }
+
+/* ── FEATURED PRODUCTS ── */
+.featured-section { padding:6rem 2rem; background:var(--cream); }
+.products-grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(280px,1fr)); gap:1.8rem; max-width:1100px; margin:3rem auto 0; }
+
+.prod-card { background:white; border-radius:20px; overflow:hidden; border:1px solid rgba(0,0,0,0.06); transition:transform 0.3s, box-shadow 0.3s; }
+.prod-card:hover { transform:translateY(-5px); box-shadow:0 16px 48px rgba(0,0,0,0.1); }
+.prod-card-top { height:160px; display:flex; align-items:center; justify-content:center; position:relative; overflow:hidden; }
+.prod-t1 { background:linear-gradient(135deg,#13101A,#2C1248); }
+.prod-t2 { background:linear-gradient(135deg,#1A0D12,#3D1225); }
+.prod-t3 { background:linear-gradient(135deg,#0A1628,#1C2951); }
+.prod-t4 { background:linear-gradient(135deg,#0A1E1C,#1A3835); }
+.prod-t5 { background:linear-gradient(135deg,#1E1028,#3D2060); }
+.prod-t6 { background:linear-gradient(135deg,#1A0D12,#2A0A20); }
+.prod-emoji { font-size:2.8rem; }
+.prod-badge {
+  position:absolute; top:12px; right:12px;
+  font-family:'Cinzel',serif; font-size:0.48rem; letter-spacing:0.15em;
+  padding:0.25rem 0.6rem; border-radius:50px; text-transform:uppercase;
+}
+.badge-free { background:rgba(201,168,76,0.2); color:var(--gold); }
+.badge-new  { background:rgba(200,112,138,0.2); color:var(--rose-light); }
+.badge-soon { background:rgba(155,175,212,0.2); color:#9BAFD4; }
+
+.prod-body { padding:1.4rem; }
+.prod-cat { font-family:'Cinzel',serif; font-size:0.52rem; letter-spacing:0.28em; text-transform:uppercase; display:block; margin-bottom:0.4rem; }
+.prod-cat.c-journal     { color:var(--gold); }
+.prod-cat.c-oracle      { color:#9BAFD4; }
+.prod-cat.c-book        { color:var(--teal-light); }
+.prod-cat.c-affirmation { color:var(--rose); }
+.prod-cat.c-guide       { color:#C8A0E0; }
+
+.prod-title { font-family:'Cormorant Garamond',serif; font-size:1.2rem; font-style:italic; color:var(--text); margin-bottom:0.3rem; line-height:1.25; }
+.prod-sub { font-size:0.8rem; color:var(--muted); font-style:italic; margin-bottom:0.8rem; }
+.prod-langs { font-family:'Cinzel',serif; font-size:0.48rem; letter-spacing:0.15em; color:var(--gold); margin-bottom:0.8rem; }
+.prod-footer { display:flex; align-items:center; justify-content:space-between; margin-top:0.8rem; }
+.prod-price { font-family:'Cinzel',serif; font-size:0.85rem; color:var(--gold); }
+.prod-price .free { font-size:0.75rem; letter-spacing:0.15em; }
+.prod-btn {
+  font-family:'Cinzel',serif; font-size:0.5rem; letter-spacing:0.18em; text-transform:uppercase;
+  padding:0.5rem 1rem; border-radius:50px; text-decoration:none;
+  transition:all 0.3s; border:none; cursor:pointer;
+}
+.pb-gold  { background:linear-gradient(135deg,var(--gold),var(--gold-light)); color:var(--night); }
+.pb-rose  { background:linear-gradient(135deg,var(--rose),var(--rose-light)); color:var(--night); }
+.pb-blue  { background:linear-gradient(135deg,#4A6EA0,#7090C0); color:white; }
+.pb-teal  { background:linear-gradient(135deg,var(--teal),var(--teal-light)); color:white; }
+.pb-violet{ background:linear-gradient(135deg,var(--violet),#9B6FC8); color:white; }
+.pb-soon  { background:rgba(0,0,0,0.06); color:var(--muted); cursor:default; }
+.prod-btn:hover:not(.pb-soon) { transform:translateY(-2px); box-shadow:0 6px 20px rgba(0,0,0,0.15); }
+
+/* ── MISSION ── */
+.mission-section { padding:6rem 2rem; background:var(--night); text-align:center; position:relative; overflow:hidden; }
+.mission-section::before { content:''; position:absolute; inset:0; background:radial-gradient(ellipse 80% 60% at 50% 50%, rgba(44,18,72,0.6) 0%, transparent 70%); }
+.mission-inner { position:relative; z-index:1; max-width:680px; margin:0 auto; }
+.mission-quote { font-family:'Cormorant Garamond',serif; font-size:clamp(1.6rem,3.5vw,2.5rem); font-style:italic; font-weight:300; color:#F5EDD5; line-height:1.5; margin:1.5rem 0; }
+.mission-quote em { color:var(--gold); font-style:normal; }
+.mission-body { font-size:1rem; line-height:1.9; color:rgba(245,237,213,0.5); font-style:italic; margin-top:1.2rem; }
+
+/* ── TESTIMONIALS ── */
+.testi-section { padding:6rem 2rem; background:var(--cream); }
+.testi-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:1.5rem; max-width:1000px; margin:3rem auto 0; }
+.testi-card { background:white; border-radius:20px; padding:2rem 1.8rem; border:1px solid rgba(0,0,0,0.05); transition:transform 0.3s; }
+.testi-card:hover { transform:translateY(-4px); box-shadow:0 12px 40px rgba(0,0,0,0.07); }
+.testi-stars { color:var(--gold); font-size:0.9rem; margin-bottom:0.8rem; letter-spacing:0.1em; }
+.testi-text { font-size:0.92rem; line-height:1.8; color:var(--muted); font-style:italic; margin-bottom:1rem; }
+.testi-name { font-family:'Cinzel',serif; font-size:0.58rem; letter-spacing:0.25em; color:var(--rose); text-transform:uppercase; }
+.testi-loc { font-size:0.76rem; color:rgba(0,0,0,0.28); margin-top:0.15rem; }
+
+/* ════════════════════════════════════
+   SHOP PAGE
+════════════════════════════════════ */
+.shop-section { padding:4rem 2rem; }
+.shop-section + .shop-section { border-top:1px solid rgba(0,0,0,0.06); }
+.shop-section-header { margin-bottom:2.5rem; }
+.shop-section-title {
+  font-family:'Cormorant Garamond',serif; font-size:2rem; font-style:italic; font-weight:300;
+  color:var(--text); display:flex; align-items:center; gap:0.75rem;
+}
+.shop-section-sub { font-size:0.9rem; color:var(--muted); font-style:italic; margin-top:0.3rem; }
+.shop-products-grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(280px,1fr)); gap:1.5rem; max-width:1100px; }
+
+/* ════════════════════════════════════
+   ABOUT PAGE
+════════════════════════════════════ */
+.about-content { padding:5rem 2rem; }
+.about-inner { max-width:900px; margin:0 auto; }
+.about-grid { display:grid; grid-template-columns:1fr 1.7fr; gap:4rem; align-items:start; margin-top:3rem; }
+.about-photo {
+  width:100%; aspect-ratio:3/4; border-radius:24px;
+  background:linear-gradient(135deg,#1E1028,#2A1020);
+  display:flex; flex-direction:column; align-items:center; justify-content:center;
+  border:1px solid rgba(201,168,76,0.2); position:relative; overflow:hidden;
+}
+.about-photo::before { content:''; position:absolute; inset:0; background:radial-gradient(circle at 50% 30%, rgba(200,112,138,0.2), transparent 60%); }
+.about-photo-icon { font-size:5rem; position:relative; z-index:1; }
+.about-photo-hint { font-family:'Cinzel',serif; font-size:0.52rem; letter-spacing:0.28em; color:rgba(245,237,213,0.28); position:relative; z-index:1; margin-top:0.7rem; text-transform:uppercase; }
+.about-note { font-size:0.78rem; font-style:italic; color:var(--muted); text-align:center; margin-top:0.7rem; background:rgba(201,168,76,0.07); border-radius:8px; padding:0.6rem; border:1px solid rgba(201,168,76,0.12); }
+.about-text h2 { font-family:'Cormorant Garamond',serif; font-size:2.2rem; font-weight:300; font-style:italic; color:var(--text); margin-bottom:1.5rem; line-height:1.2; }
+.about-text h2 em { color:var(--rose); }
+.about-text p { font-size:1.05rem; line-height:1.9; color:var(--muted); margin-bottom:1.2rem; font-style:italic; }
+.about-text p strong { color:var(--text); font-style:normal; }
+.about-values { display:grid; grid-template-columns:1fr 1fr; gap:1rem; margin-top:2rem; }
+.about-value { background:var(--warm); border-radius:12px; padding:1.2rem; border:1px solid rgba(0,0,0,0.05); }
+.about-value .av-icon { font-size:1.3rem; display:block; margin-bottom:0.35rem; }
+.about-value h4 { font-family:'Cinzel',serif; font-size:0.58rem; letter-spacing:0.18em; color:var(--rose); text-transform:uppercase; margin-bottom:0.3rem; }
+.about-value p { font-size:0.84rem; color:var(--muted); margin:0; font-style:italic; }
+
+/* ════════════════════════════════════
+   BLOG PAGE
+════════════════════════════════════ */
+.blog-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(300px,1fr)); gap:1.8rem; max-width:1060px; margin:3rem auto 0; }
+.blog-card { background:white; border-radius:20px; overflow:hidden; border:1px solid rgba(0,0,0,0.06); transition:transform 0.3s, box-shadow 0.3s; cursor:pointer; }
+.blog-card:hover { transform:translateY(-5px); box-shadow:0 16px 44px rgba(0,0,0,0.1); }
+.blog-top { height:170px; display:flex; align-items:center; justify-content:center; }
+.bt1{background:linear-gradient(135deg,#13101A,#2C1248)} .bt2{background:linear-gradient(135deg,#1A0D12,#3D1225)}
+.bt3{background:linear-gradient(135deg,#0A0F2E,#1C2951)} .bt4{background:linear-gradient(135deg,#1A2E26,#2C4A3E)}
+.bt5{background:linear-gradient(135deg,#2A1020,#1A0D12)} .bt6{background:linear-gradient(135deg,#1E1028,#13101A)}
+.blog-emoji { font-size:2.8rem; }
+.blog-body { padding:1.5rem; }
+.blog-cat { font-family:'Cinzel',serif; font-size:0.52rem; letter-spacing:0.28em; color:var(--gold); text-transform:uppercase; display:block; margin-bottom:0.4rem; }
+.blog-title { font-family:'Cormorant Garamond',serif; font-size:1.25rem; font-weight:600; font-style:italic; color:var(--text); margin-bottom:0.5rem; line-height:1.3; }
+.blog-excerpt { font-size:0.87rem; line-height:1.7; color:var(--muted); font-style:italic; margin-bottom:0.8rem; }
+.blog-footer { display:flex; justify-content:space-between; align-items:center; }
+.blog-meta { font-family:'Cinzel',serif; font-size:0.5rem; letter-spacing:0.18em; color:rgba(0,0,0,0.22); text-transform:uppercase; }
+.blog-read { font-family:'Cinzel',serif; font-size:0.52rem; letter-spacing:0.18em; color:var(--rose); text-transform:uppercase; text-decoration:none; transition:color 0.2s; }
+.blog-read:hover { color:var(--rose-dark, #8B3A52); }
+
+/* ════════════════════════════════════
+   CONTACT PAGE
+════════════════════════════════════ */
+.contact-content { padding:5rem 2rem; }
+.contact-inner { max-width:800px; margin:0 auto; }
+.contact-grid { display:grid; grid-template-columns:1fr 1.3fr; gap:3rem; margin-top:3rem; }
+.contact-info h3 { font-family:'Cormorant Garamond',serif; font-size:1.7rem; font-style:italic; font-weight:300; color:var(--text); margin-bottom:1rem; }
+.contact-info p { font-size:0.95rem; line-height:1.8; color:var(--muted); font-style:italic; margin-bottom:1.5rem; }
+.contact-item { display:flex; align-items:flex-start; gap:0.7rem; margin-bottom:1rem; }
+.contact-item .ci-icon { font-size:1.1rem; flex-shrink:0; margin-top:0.1rem; }
+.contact-item strong { color:var(--text); font-style:normal; display:block; font-size:0.82rem; font-family:'Cinzel',serif; letter-spacing:0.14em; }
+.contact-item p { font-size:0.88rem; color:var(--muted); margin:0; font-style:italic; }
+.form-group { display:flex; flex-direction:column; gap:0.35rem; margin-bottom:1rem; }
+.form-label { font-family:'Cinzel',serif; font-size:0.52rem; letter-spacing:0.28em; color:var(--gold); text-transform:uppercase; }
+.form-input, .form-textarea, .form-select {
+  font-family:'EB Garamond',serif; font-size:0.95rem; padding:0.75rem 1rem;
+  border-radius:10px; border:1px solid rgba(0,0,0,0.1); background:white;
+  color:var(--text); transition:border-color 0.2s; outline:none;
+}
+.form-input:focus, .form-textarea:focus, .form-select:focus { border-color:var(--gold); box-shadow:0 0 0 3px rgba(201,168,76,0.1); }
+.form-textarea { min-height:130px; resize:vertical; }
+.form-submit {
+  font-family:'Cinzel',serif; font-size:0.62rem; letter-spacing:0.28em; text-transform:uppercase;
+  color:var(--night); background:linear-gradient(135deg,var(--gold),var(--gold-light));
+  padding:0.95rem 2rem; border-radius:50px; border:none; cursor:pointer; transition:all 0.3s;
+}
+.form-submit:hover { transform:translateY(-2px); box-shadow:0 8px 25px rgba(201,168,76,0.4); }
+
+/* ── FOOTER ── */
+.footer { background:#07050A; padding:4rem 2rem 2rem; }
+.footer-inner { max-width:1060px; margin:0 auto; display:grid; grid-template-columns:2fr 1fr 1fr 1fr; gap:2.5rem; margin-bottom:3rem; }
+.fb-logo { font-family:'Cinzel',serif; font-size:0.95rem; font-weight:600; color:#F5EDD5; text-decoration:none; letter-spacing:0.06em; cursor:pointer; background:none; border:none; }
+.fb-logo .accent { color:var(--gold); }
+.fb-sub { font-family:'Cormorant Garamond',serif; font-size:0.85rem; font-style:italic; color:rgba(245,237,213,0.3); display:block; margin-top:0.2rem; }
+.footer-brand p { font-size:0.86rem; line-height:1.8; color:rgba(255,255,255,0.28); font-style:italic; margin-top:0.75rem; }
+.footer-col h4 { font-family:'Cinzel',serif; font-size:0.56rem; letter-spacing:0.28em; color:var(--gold); text-transform:uppercase; margin-bottom:1rem; }
+.footer-col a, .footer-col button { display:block; font-size:0.86rem; color:rgba(255,255,255,0.3); margin-bottom:0.45rem; text-decoration:none; cursor:pointer; background:none; border:none; text-align:left; transition:color 0.2s; font-family:'EB Garamond',serif; }
+.footer-col a:hover, .footer-col button:hover { color:var(--gold); }
+.footer-bottom { border-top:1px solid rgba(255,255,255,0.06); padding-top:1.5rem; display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:1rem; }
+.footer-bottom p { font-family:'Cinzel',serif; font-size:0.5rem; letter-spacing:0.22em; color:rgba(255,255,255,0.16); }
+
+/* ── RESPONSIVE ── */
+@media(max-width:900px){
+  .hero-inner { grid-template-columns:1fr; text-align:center; }
+  .hero-text { order:2; } .hero-visual { order:1; }
+  .hero-desc { margin:0 auto 2rem; } .hero-btns { justify-content:center; }
+  .testi-grid { grid-template-columns:1fr; max-width:460px; margin-left:auto; margin-right:auto; }
+  .about-grid { grid-template-columns:1fr; }
+  .contact-grid { grid-template-columns:1fr; }
+  .footer-inner { grid-template-columns:1fr 1fr; }
+}
+@media(max-width:600px){
+  .nav-links { display:none; } .nav-mobile-btn { display:block; }
+  .hero-orb { width:200px; height:200px; }
+  .about-values { grid-template-columns:1fr; }
+  .footer-inner { grid-template-columns:1fr; }
+  .collections-grid { grid-template-columns:1fr 1fr; }
+}
+</style>
+</head>
+<body>
+
+<!-- ══ LANG BAR ══ -->
+<div class="lang-bar">
+  <a href="#" class="lang-brand">KA<span>Ï</span>ORA VISION <span>· Sacred Feminine</span></a>
+  <div class="lang-switcher">
+    <button class="lang-btn active" onclick="setLang('en')">EN</button>
+    <button class="lang-btn" onclick="setLang('fr')">FR</button>
+    <button class="lang-btn" onclick="setLang('ro')">RO</button>
+  </div>
+</div>
+
+<!-- ══ NAV ══ -->
+<nav class="nav" id="mainNav">
+  <a href="#" class="nav-logo" onclick="showPage('home')">
+    KA<span class="accent">Ï</span>ORA VISION
+    <span class="sub">SACRED FEMININE</span>
+  </a>
+  <div class="nav-links">
+    <button class="nav-link" onclick="showPage('home')" data-en="Home" data-fr="Accueil" data-ro="Acasă">Home</button>
+    <button class="nav-link" onclick="showPage('shop')" data-en="Shop" data-fr="Boutique" data-ro="Magazin">Shop</button>
+    <button class="nav-link" onclick="showPage('about')" data-en="About" data-fr="À propos" data-ro="Despre">About</button>
+    <button class="nav-link" onclick="showPage('blog')" data-en="Blog" data-fr="Blog" data-ro="Blog">Blog</button>
+    <button class="nav-link" onclick="showPage('contact')" data-en="Contact" data-fr="Contact" data-ro="Contact">Contact</button>
+    <button class="nav-cta" onclick="showPage('shop')" data-en="✦ Shop Now" data-fr="✦ Boutique" data-ro="✦ Magazin">✦ Shop Now</button>
+  </div>
+  <button class="nav-mobile-btn" onclick="toggleMobileMenu()">☰</button>
+</nav>
+
+<!-- ══════════════════════════════════
+     HOME
+══════════════════════════════════ -->
+<div class="page active" id="page-home">
+
+  <section class="hero">
+    <div class="hero-bg"></div>
+    <div class="stars-field"></div>
+    <div class="hero-inner">
+      <div class="hero-text">
+        <span class="hero-eyebrow" data-en="✦ Sacred Tools for the Awakened Woman ✦" data-fr="✦ Outils Sacrés pour la Femme Éveillée ✦" data-ro="✦ Instrumente Sacre pentru Femeia Trează ✦">✦ Sacred Tools for the Awakened Woman ✦</span>
+        <span class="hero-brand">KA<span class="accent">Ï</span>ORA VISION</span>
+        <span class="hero-brand-sub" data-en="Sacred Feminine · Journals · Oracle · Books · Guides" data-fr="Féminin Sacré · Journaux · Oracle · Livres · Guides" data-ro="Feminin Sacru · Jurnale · Oracle · Cărți · Ghiduri">Sacred Feminine · Journals · Oracle · Books · Guides</span>
+        <p class="hero-desc" data-en="Sacred tools for women who are ready to awaken, transform, and step into their full power — in French, English, and Romanian." data-fr="Des outils sacrés pour les femmes prêtes à s'éveiller, se transformer et incarner leur pleine puissance — en français, anglais et roumain." data-ro="Instrumente sacre pentru femeile gata să se trezească, să se transforme și să-și îmbrățișeze puterea deplină — în franceză, engleză și română.">Sacred tools for women who are ready to awaken, transform, and step into their full power — in French, English, and Romanian.</p>
+        <div class="hero-products">
+          <span class="hero-product-tag">📔 Journals</span>
+          <span class="hero-product-tag">🔮 Oracle Deck</span>
+          <span class="hero-product-tag">📚 Books</span>
+          <span class="hero-product-tag">🃏 Affirmations</span>
+          <span class="hero-product-tag">📋 Guides</span>
+        </div>
+        <div class="hero-btns">
+          <button class="btn-gold" onclick="showPage('shop')" data-en="Explore the Shop" data-fr="Explorer la Boutique" data-ro="Explorează Magazinul">Explore the Shop</button>
+          <button class="btn-outline" onclick="showPage('about')" data-en="My Story" data-fr="Mon Histoire" data-ro="Povestea Mea">My Story</button>
+        </div>
+      </div>
+      <div class="hero-visual">
+        <div class="hero-orb"></div>
+        <div class="hero-mini-products">
+          <div class="mini-prod" onclick="showPage('shop')"><span class="mp-icon">📔</span><span class="mp-label">Journals</span></div>
+          <div class="mini-prod" onclick="showPage('shop')"><span class="mp-icon">🔮</span><span class="mp-label">Oracle</span></div>
+          <div class="mini-prod" onclick="showPage('shop')"><span class="mp-icon">📚</span><span class="mp-label">Books</span></div>
+          <div class="mini-prod" onclick="showPage('shop')"><span class="mp-icon">🃏</span><span class="mp-label">Cards</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="intro-strip">
+    <p data-en="KAÏORA VISION is a sacred space for women everywhere — journals, oracle cards, books, affirmation cards, and guides, all created with love in three languages." data-fr="KAÏORA VISION est un espace sacré pour les femmes partout — journaux, cartes oracle, livres, cartes d'affirmations et guides, créés avec amour en trois langues." data-ro="KAÏORA VISION este un spațiu sacru pentru femeile de pretutindeni — jurnale, cărți oracle, cărți, carduri de afirmații și ghiduri, create cu dragoste în trei limbi.">KAÏORA VISION is a sacred space for women everywhere — journals, oracle cards, books, affirmation cards, and guides, all created with love in three languages.</p>
+  </div>
+
+  <!-- Collections -->
+  <section class="collections-section">
+    <div class="reveal">
+      <span class="section-label" data-en="Collections" data-fr="Collections" data-ro="Colecții">Collections</span>
+      <h2 class="section-title" data-en="Everything created for your <em>awakening</em>" data-fr="Tout créé pour votre <em>éveil</em>" data-ro="Tot creat pentru <em>trezirea</em> ta">Everything created for your <em>awakening</em></h2>
+      <div class="gold-line"></div>
+    </div>
+    <div class="collections-grid">
+      <div class="coll-card coll-journals reveal rd1" onclick="showPage('shop')">
+        <div class="coll-top">
+          <span class="coll-icon">📔</span>
+          <span class="coll-label" data-en="Journals" data-fr="Journaux" data-ro="Jurnale">Journals</span>
+          <h3 class="coll-title" data-en="Sacred Journals" data-fr="Journaux Sacrés" data-ro="Jurnale Sacre">Sacred Journals</h3>
+          <span class="coll-count" data-en="2 journals · 29 + 21 days" data-fr="2 journaux · 29 + 21 jours" data-ro="2 jurnale · 29 + 21 zile">2 journals · 29 + 21 days</span>
+        </div>
+        <div class="coll-bottom"><p data-en="FR · EN · RO" data-fr="FR · EN · RO" data-ro="FR · EN · RO">FR · EN · RO</p><span class="coll-arrow">→</span></div>
+      </div>
+      <div class="coll-card coll-oracle reveal rd2" onclick="showPage('shop')">
+        <div class="coll-top">
+          <span class="coll-icon">🔮</span>
+          <span class="coll-label" data-en="Oracle" data-fr="Oracle" data-ro="Oracle">Oracle</span>
+          <h3 class="coll-title" data-en="Oracle Deck" data-fr="Jeu d'Oracle" data-ro="Pachet Oracle">Oracle Deck</h3>
+          <span class="coll-count" data-en="Coming soon" data-fr="Bientôt disponible" data-ro="În curând">Coming soon</span>
+        </div>
+        <div class="coll-bottom"><p data-en="Sacred Feminine Oracle" data-fr="Oracle Féminin Sacré" data-ro="Oracle Feminin Sacru">Sacred Feminine Oracle</p><span class="coll-arrow">→</span></div>
+      </div>
+      <div class="coll-card coll-books reveal rd3" onclick="showPage('shop')">
+        <div class="coll-top">
+          <span class="coll-icon">📚</span>
+          <span class="coll-label" data-en="Books" data-fr="Livres" data-ro="Cărți">Books</span>
+          <h3 class="coll-title" data-en="Sacred Books" data-fr="Livres Sacrés" data-ro="Cărți Sacre">Sacred Books</h3>
+          <span class="coll-count" data-en="Coming soon" data-fr="Bientôt disponible" data-ro="În curând">Coming soon</span>
+        </div>
+        <div class="coll-bottom"><p data-en="Wisdom · Healing · Awakening" data-fr="Sagesse · Guérison · Éveil" data-ro="Înțelepciune · Vindecare · Trezire">Wisdom · Healing · Awakening</p><span class="coll-arrow">→</span></div>
+      </div>
+      <div class="coll-card coll-affirmations reveal rd4" onclick="showPage('shop')">
+        <div class="coll-top">
+          <span class="coll-icon">🃏</span>
+          <span class="coll-label" data-en="Affirmations" data-fr="Affirmations" data-ro="Afirmații">Affirmations</span>
+          <h3 class="coll-title" data-en="Affirmation Cards" data-fr="Cartes d'Affirmations" data-ro="Carduri Afirmații">Affirmation Cards</h3>
+          <span class="coll-count" data-en="Coming soon" data-fr="Bientôt disponible" data-ro="În curând">Coming soon</span>
+        </div>
+        <div class="coll-bottom"><p data-en="Daily sacred affirmations" data-fr="Affirmations sacrées quotidiennes" data-ro="Afirmații sacre zilnice">Daily sacred affirmations</p><span class="coll-arrow">→</span></div>
+      </div>
+      <div class="coll-card coll-guides reveal rd1" onclick="showPage('shop')" style="grid-column:span 1;">
+        <div class="coll-top">
+          <span class="coll-icon">📋</span>
+          <span class="coll-label" data-en="Guides" data-fr="Guides" data-ro="Ghiduri">Guides</span>
+          <h3 class="coll-title" data-en="Sacred Guides" data-fr="Guides Sacrés" data-ro="Ghiduri Sacre">Sacred Guides</h3>
+          <span class="coll-count" data-en="Coming soon" data-fr="Bientôt disponible" data-ro="În curând">Coming soon</span>
+        </div>
+        <div class="coll-bottom"><p data-en="PDF & HTML guides" data-fr="Guides PDF & HTML" data-ro="Ghiduri PDF & HTML">PDF & HTML guides</p><span class="coll-arrow">→</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Featured Products -->
+  <section class="featured-section">
+    <div class="reveal">
+      <span class="section-label" data-en="Available Now — Free" data-fr="Disponible Maintenant — Gratuit" data-ro="Disponibil Acum — Gratuit">Available Now — Free</span>
+      <h2 class="section-title" data-en="Start your <em>journey</em> today" data-fr="Commencez votre <em>voyage</em> aujourd'hui" data-ro="Începe-ți <em>călătoria</em> astăzi">Start your <em>journey</em> today</h2>
+      <div class="gold-line"></div>
+    </div>
+    <div class="products-grid" style="max-width:760px; margin:2rem auto 0;">
+      <div class="prod-card reveal rd1">
+        <div class="prod-card-top prod-t1">
+          <span class="prod-emoji">🌙</span>
+          <span class="prod-badge badge-free" data-en="FREE" data-fr="GRATUIT" data-ro="GRATUIT">FREE</span>
+        </div>
+        <div class="prod-body">
+          <span class="prod-cat c-journal" data-en="Journal · 29 Days" data-fr="Journal · 29 Jours" data-ro="Jurnal · 29 Zile">Journal · 29 Days</span>
+          <h3 class="prod-title">Sacred Feminine Awakening</h3>
+          <p class="prod-sub" data-en="4 archetypes · The Maiden · The Mother · The Enchantress · The High Priestess" data-fr="4 archétypes · La Vierge · La Mère · La Sorcière · La Prêtresse" data-ro="4 arhetipuri · Fecioara · Mama · Vrăjitoarea · Marea Preoteasă">4 archetypes · 29 days of sacred prompts</p>
+          <p class="prod-langs">🇫🇷 FR · 🇬🇧 EN · 🇷🇴 RO</p>
+          <div class="prod-footer">
+            <div class="prod-price"><span class="free" data-en="FREE" data-fr="GRATUIT" data-ro="GRATUIT">FREE</span></div>
+            <button class="prod-btn pb-gold" onclick="showPage('shop')" data-en="Download ↓" data-fr="Télécharger ↓" data-ro="Descarcă ↓">Download ↓</button>
+          </div>
+        </div>
+      </div>
+      <div class="prod-card reveal rd2">
+        <div class="prod-card-top prod-t2">
+          <span class="prod-emoji">🌹</span>
+          <span class="prod-badge badge-free" data-en="FREE" data-fr="GRATUIT" data-ro="GRATUIT">FREE</span>
+        </div>
+        <div class="prod-body">
+          <span class="prod-cat c-journal" data-en="Journal · 21 Days" data-fr="Journal · 21 Jours" data-ro="Jurnal · 21 Zile">Journal · 21 Days</span>
+          <h3 class="prod-title">L'Amour de Soi</h3>
+          <p class="prod-sub" data-en="Reconnection · Acceptance · Celebration · Self-Love Journey" data-fr="Reconnexion · Acceptation · Célébration · Voyage de l'amour de soi" data-ro="Reconectare · Acceptare · Celebrare · Călătoria iubirii de sine">Reconnection · Acceptance · Celebration</p>
+          <p class="prod-langs">🇫🇷 FR · 🇬🇧 EN · 🇷🇴 RO</p>
+          <div class="prod-footer">
+            <div class="prod-price"><span class="free" data-en="FREE" data-fr="GRATUIT" data-ro="GRATUIT">FREE</span></div>
+            <button class="prod-btn pb-rose" onclick="showPage('shop')" data-en="Download ↓" data-fr="Télécharger ↓" data-ro="Descarcă ↓">Download ↓</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Mission -->
+  <section class="mission-section">
+    <div class="mission-inner reveal">
+      <span class="section-label" data-en="The KAÏORA VISION Mission" data-fr="La Mission KAÏORA VISION" data-ro="Misiunea KAÏORA VISION">The KAÏORA VISION Mission</span>
+      <div class="gold-line"></div>
+      <p class="mission-quote" data-en='Every woman deserves sacred tools to <em>awaken</em> her inner universe.' data-fr='Chaque femme mérite des outils sacrés pour <em>éveiller</em> son univers intérieur.' data-ro='Fiecare femeie merită instrumente sacre pentru a-și <em>trezi</em> universul interior.'>Every woman deserves sacred tools to <em>awaken</em> her inner universe.</p>
+      <p class="mission-body" data-en="KAÏORA VISION was born from a deep conviction: that transformation is accessible to all women, in all languages. Every journal, every oracle card, every guide is a portal — back to yourself." data-fr="KAÏORA VISION est né d'une conviction profonde : que la transformation est accessible à toutes les femmes, dans toutes les langues. Chaque journal, chaque carte oracle, chaque guide est un portail — vers soi-même." data-ro="KAÏORA VISION s-a născut dintr-o convingere profundă: că transformarea este accesibilă tuturor femeilor, în toate limbile. Fiecare jurnal, fiecare carte oracle, fiecare ghid este un portal — înapoi spre tine însuți.">KAÏORA VISION was born from a deep conviction: that transformation is accessible to all women, in all languages. Every journal, every oracle card, every guide is a portal — back to yourself.</p>
+    </div>
+  </section>
+
+  <!-- Testimonials -->
+  <section class="testi-section">
+    <div class="reveal">
+      <span class="section-label" data-en="Women's Words" data-fr="Paroles de Femmes" data-ro="Cuvintele Femeilor">Women's Words</span>
+      <h2 class="section-title" data-en="What women are <em>saying</em>" data-fr="Ce que les femmes <em>disent</em>" data-ro="Ce spun <em>femeile</em>">What women are <em>saying</em></h2>
+    </div>
+    <div class="testi-grid">
+      <div class="testi-card reveal rd1">
+        <div class="testi-stars">★★★★★</div>
+        <p class="testi-text" data-en='"The Sacred Feminine journal changed the way I see myself. Day 17 made me cry and heal at the same time."' data-fr='"Le journal Sacred Feminine a changé la façon dont je me vois. Le Jour 17 m\'a fait pleurer et guérir en même temps."' data-ro='"Jurnalul Sacred Feminine a schimbat modul în care mă văd pe mine. Ziua 17 m-a făcut să plâng și să mă vindec în același timp."'>"The Sacred Feminine journal changed the way I see myself. Day 17 made me cry and heal at the same time."</p>
+        <p class="testi-name">Sofia M.</p><p class="testi-loc">Montreal, Canada</p>
+      </div>
+      <div class="testi-card reveal rd2">
+        <div class="testi-stars">★★★★★</div>
+        <p class="testi-text" data-en='"L\'Amour de Soi in three languages is pure magic. I shared it with my Romanian sister and we did it together."' data-fr='"L\'Amour de Soi en trois langues est de la pure magie. Je l\'ai partagé avec ma sœur roumaine et nous l\'avons fait ensemble."' data-ro='"L\'Amour de Soi în trei limbi este magie pură. L-am împărțit cu sora mea și l-am făcut împreună."'>"L'Amour de Soi in three languages is pure magic. I shared it with my Romanian sister and we did it together."</p>
+        <p class="testi-name">Marie-Claire D.</p><p class="testi-loc">Paris, France</p>
+      </div>
+      <div class="testi-card reveal rd3">
+        <div class="testi-stars">★★★★★</div>
+        <p class="testi-text" data-en='"KAÏORA VISION speaks to my soul. I wait for every new product with so much excitement."' data-fr='"KAÏORA VISION parle à mon âme. J\'attends chaque nouveau produit avec tellement d\'enthousiasme."' data-ro='"KAÏORA VISION vorbește sufletului meu. Aștept fiecare produs nou cu atâta entuziasm."'>"KAÏORA VISION speaks to my soul. I wait for every new product with so much excitement."</p>
+        <p class="testi-name">Elena R.</p><p class="testi-loc">București, România</p>
+      </div>
+    </div>
+  </section>
+
+</div><!-- /home -->
+
+<!-- ══════════════════════════════════
+     SHOP PAGE
+══════════════════════════════════ -->
+<div class="page" id="page-shop">
+  <div class="page-hero">
+    <div class="page-hero-inner">
+      <span class="page-eyebrow" data-en="✦ KAÏORA VISION ✦" data-fr="✦ KAÏORA VISION ✦" data-ro="✦ KAÏORA VISION ✦">✦ KAÏORA VISION ✦</span>
+      <h1 class="page-title" data-en="The Sacred <em>Shop</em>" data-fr="La Boutique <em>Sacrée</em>" data-ro="Magazinul <em>Sacru</em>">The Sacred <em>Shop</em></h1>
+      <p class="page-sub" data-en="Journals · Oracle · Books · Affirmation Cards · Guides · FR EN RO" data-fr="Journaux · Oracle · Livres · Cartes · Guides · FR EN RO" data-ro="Jurnale · Oracle · Cărți · Carduri · Ghiduri · FR EN RO">Journals · Oracle · Books · Affirmation Cards · Guides · FR EN RO</p>
+    </div>
+  </div>
+
+  <div style="background:var(--warm); padding:2rem 2rem 0;">
+    <div style="max-width:1100px; margin:0 auto; display:flex; gap:0.6rem; flex-wrap:wrap; padding-bottom:1.5rem; border-bottom:1px solid rgba(0,0,0,0.07);">
+      <button onclick="filterShop('all')" class="prod-btn pb-gold" id="filter-all" data-en="All Products" data-fr="Tous les produits" data-ro="Toate produsele">All Products</button>
+      <button onclick="filterShop('journal')" class="prod-btn" style="background:var(--warm);color:var(--muted);border:1px solid rgba(0,0,0,0.1);" id="filter-journal" data-en="📔 Journals" data-fr="📔 Journaux" data-ro="📔 Jurnale">📔 Journals</button>
+      <button onclick="filterShop('oracle')" class="prod-btn" style="background:var(--warm);color:var(--muted);border:1px solid rgba(0,0,0,0.1);" id="filter-oracle" data-en="🔮 Oracle" data-fr="🔮 Oracle" data-ro="🔮 Oracle">🔮 Oracle</button>
+      <button onclick="filterShop('book')" class="prod-btn" style="background:var(--warm);color:var(--muted);border:1px solid rgba(0,0,0,0.1);" id="filter-book" data-en="📚 Books" data-fr="📚 Livres" data-ro="📚 Cărți">📚 Books</button>
+      <button onclick="filterShop('affirmation')" class="prod-btn" style="background:var(--warm);color:var(--muted);border:1px solid rgba(0,0,0,0.1);" id="filter-affirmation" data-en="🃏 Affirmations" data-fr="🃏 Affirmations" data-ro="🃏 Afirmații">🃏 Affirmations</button>
+      <button onclick="filterShop('guide')" class="prod-btn" style="background:var(--warm);color:var(--muted);border:1px solid rgba(0,0,0,0.1);" id="filter-guide" data-en="📋 Guides" data-fr="📋 Guides" data-ro="📋 Ghiduri">📋 Guides</button>
+    </div>
+  </div>
+
+  <div style="background:var(--warm); padding:3rem 2rem 5rem;">
+    <div class="shop-products-grid" style="max-width:1100px; margin:0 auto;">
+
+      <!-- ── JOURNALS ── -->
+      <div class="prod-card reveal" data-cat="journal">
+        <div class="prod-card-top prod-t1"><span class="prod-emoji">🌙</span><span class="prod-badge badge-free" data-en="FREE" data-fr="GRATUIT" data-ro="GRATUIT">FREE</span></div>
+        <div class="prod-body">
+          <span class="prod-cat c-journal" data-en="Journal · 29 Days" data-fr="Journal · 29 Jours" data-ro="Jurnal · 29 Zile">Journal · 29 Days</span>
+          <h3 class="prod-title">Sacred Feminine Awakening</h3>
+          <p class="prod-sub" data-en="The Maiden · The Mother · The Enchantress · The High Priestess" data-fr="La Vierge · La Mère · La Sorcière · La Prêtresse" data-ro="Fecioara · Mama · Vrăjitoarea · Marea Preoteasă">The Maiden · The Mother · The Enchantress · The High Priestess</p>
+          <p class="prod-langs">🇫🇷 FR · 🇬🇧 EN · 🇷🇴 RO</p>
+          <div class="prod-footer">
+            <div class="prod-price"><span class="free">FREE</span></div>
+            <a href="#" class="prod-btn pb-gold" data-en="Download ↓" data-fr="Télécharger ↓" data-ro="Descarcă ↓">Download ↓</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="prod-card reveal rd1" data-cat="journal">
+        <div class="prod-card-top prod-t2"><span class="prod-emoji">🌹</span><span class="prod-badge badge-free" data-en="FREE" data-fr="GRATUIT" data-ro="GRATUIT">FREE</span></div>
+        <div class="prod-body">
+          <span class="prod-cat c-journal" data-en="Journal · 21 Days" data-fr="Journal · 21 Jours" data-ro="Jurnal · 21 Zile">Journal · 21 Days</span>
+          <h3 class="prod-title">L'Amour de Soi</h3>
+          <p class="prod-sub" data-en="Reconnection · Acceptance · Celebration" data-fr="Reconnexion · Acceptation · Célébration" data-ro="Reconectare · Acceptare · Celebrare">Reconnection · Acceptance · Celebration</p>
+          <p class="prod-langs">🇫🇷 FR · 🇬🇧 EN · 🇷🇴 RO</p>
+          <div class="prod-footer">
+            <div class="prod-price"><span class="free">FREE</span></div>
+            <a href="#" class="prod-btn pb-rose" data-en="Download ↓" data-fr="Télécharger ↓" data-ro="Descarcă ↓">Download ↓</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- ── ORACLE ── -->
+      <div class="prod-card reveal rd2" data-cat="oracle">
+        <div class="prod-card-top prod-t3"><span class="prod-emoji">🔮</span><span class="prod-badge badge-soon" data-en="SOON" data-fr="BIENTÔT" data-ro="CURÂND">SOON</span></div>
+        <div class="prod-body">
+          <span class="prod-cat c-oracle" data-en="Oracle Deck" data-fr="Jeu d'Oracle" data-ro="Pachet Oracle">Oracle Deck</span>
+          <h3 class="prod-title" data-en="Sacred Feminine Oracle" data-fr="Oracle du Féminin Sacré" data-ro="Oracle Feminin Sacru">Sacred Feminine Oracle</h3>
+          <p class="prod-sub" data-en="44 cards · Sacred archetypes · FR EN RO guidebook" data-fr="44 cartes · Archétypes sacrés · Livret FR EN RO" data-ro="44 cărți · Arhetipuri sacre · Ghid FR EN RO">44 cards · Sacred archetypes · FR EN RO guidebook</p>
+          <p class="prod-langs">🇫🇷 FR · 🇬🇧 EN · 🇷🇴 RO</p>
+          <div class="prod-footer">
+            <div class="prod-price"><span style="font-size:0.8rem;color:var(--muted);" data-en="Coming Soon" data-fr="Bientôt" data-ro="În curând">Coming Soon</span></div>
+            <button class="prod-btn pb-soon" data-en="Join Waitlist" data-fr="Liste d'attente" data-ro="Listă așteptare" onclick="showPage('contact')">Join Waitlist</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- ── BOOKS ── -->
+      <div class="prod-card reveal rd3" data-cat="book">
+        <div class="prod-card-top prod-t4"><span class="prod-emoji">📚</span><span class="prod-badge badge-soon" data-en="SOON" data-fr="BIENTÔT" data-ro="CURÂND">SOON</span></div>
+        <div class="prod-body">
+          <span class="prod-cat c-book" data-en="Book" data-fr="Livre" data-ro="Carte">Book</span>
+          <h3 class="prod-title" data-en="The Sacred Feminine Path" data-fr="Le Chemin du Féminin Sacré" data-ro="Calea Femininului Sacru">The Sacred Feminine Path</h3>
+          <p class="prod-sub" data-en="A guide to awakening, healing, and stepping into your power" data-fr="Un guide pour l'éveil, la guérison et l'incarnation de votre puissance" data-ro="Un ghid pentru trezire, vindecare și întruchiparea puterii tale">A guide to awakening, healing, and stepping into your power</p>
+          <p class="prod-langs">🇫🇷 FR · 🇬🇧 EN · 🇷🇴 RO</p>
+          <div class="prod-footer">
+            <div class="prod-price"><span style="font-size:0.8rem;color:var(--muted);" data-en="Coming Soon" data-fr="Bientôt" data-ro="În curând">Coming Soon</span></div>
+            <button class="prod-btn pb-soon" onclick="showPage('contact')" data-en="Join Waitlist" data-fr="Liste d'attente" data-ro="Listă așteptare">Join Waitlist</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- ── AFFIRMATIONS ── -->
+      <div class="prod-card reveal rd1" data-cat="affirmation">
+        <div class="prod-card-top prod-t6"><span class="prod-emoji">🃏</span><span class="prod-badge badge-soon" data-en="SOON" data-fr="BIENTÔT" data-ro="CURÂND">SOON</span></div>
+        <div class="prod-body">
+          <span class="prod-cat c-affirmation" data-en="Affirmation Cards" data-fr="Cartes d'Affirmations" data-ro="Carduri Afirmații">Affirmation Cards</span>
+          <h3 class="prod-title" data-en="Sacred Affirmation Cards" data-fr="Cartes d'Affirmations Sacrées" data-ro="Carduri de Afirmații Sacre">Sacred Affirmation Cards</h3>
+          <p class="prod-sub" data-en="52 daily affirmations for the sacred feminine · printable" data-fr="52 affirmations quotidiennes pour le féminin sacré · imprimable" data-ro="52 afirmații zilnice pentru femininul sacru · imprimabile">52 daily affirmations · printable</p>
+          <p class="prod-langs">🇫🇷 FR · 🇬🇧 EN · 🇷🇴 RO</p>
+          <div class="prod-footer">
+            <div class="prod-price"><span style="font-size:0.8rem;color:var(--muted);" data-en="Coming Soon" data-fr="Bientôt" data-ro="În curând">Coming Soon</span></div>
+            <button class="prod-btn pb-soon" onclick="showPage('contact')" data-en="Join Waitlist" data-fr="Liste d'attente" data-ro="Listă așteptare">Join Waitlist</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- ── GUIDES ── -->
+      <div class="prod-card reveal rd2" data-cat="guide">
+        <div class="prod-card-top prod-t5"><span class="prod-emoji">📋</span><span class="prod-badge badge-soon" data-en="SOON" data-fr="BIENTÔT" data-ro="CURÂND">SOON</span></div>
+        <div class="prod-body">
+          <span class="prod-cat c-guide" data-en="Guide" data-fr="Guide" data-ro="Ghid">Guide</span>
+          <h3 class="prod-title" data-en="The Sacred Feminine Rituals Guide" data-fr="Guide des Rituels du Féminin Sacré" data-ro="Ghidul Ritualurilor Femininului Sacru">The Sacred Feminine Rituals Guide</h3>
+          <p class="prod-sub" data-en="30 rituals for the moon cycle · PDF & HTML" data-fr="30 rituels pour le cycle lunaire · PDF & HTML" data-ro="30 ritualuri pentru ciclul lunar · PDF & HTML">30 rituals for the moon cycle · PDF & HTML</p>
+          <p class="prod-langs">🇫🇷 FR · 🇬🇧 EN · 🇷🇴 RO</p>
+          <div class="prod-footer">
+            <div class="prod-price"><span style="font-size:0.8rem;color:var(--muted);" data-en="Coming Soon" data-fr="Bientôt" data-ro="În curând">Coming Soon</span></div>
+            <button class="prod-btn pb-soon" onclick="showPage('contact')" data-en="Join Waitlist" data-fr="Liste d'attente" data-ro="Listă așteptare">Join Waitlist</button>
+          </div>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- Waitlist CTA -->
+    <div style="max-width:660px; margin:3.5rem auto 0; text-align:center; background:white; border-radius:22px; padding:2.5rem; border:1px solid rgba(201,168,76,0.18);">
+      <span style="font-family:'Cinzel',serif;font-size:0.58rem;letter-spacing:0.32em;color:var(--gold);text-transform:uppercase;display:block;margin-bottom:0.7rem;" data-en="✦ Be First" data-fr="✦ Soyez la Première" data-ro="✦ Fii Prima">✦ Be First</span>
+      <h3 style="font-family:'Cormorant Garamond',serif;font-size:1.8rem;font-style:italic;color:var(--text);margin-bottom:0.7rem;" data-en="New products coming to KAÏORA VISION" data-fr="De nouveaux produits arrivent chez KAÏORA VISION" data-ro="Produse noi vin la KAÏORA VISION">New products coming to KAÏORA VISION</h3>
+      <p style="font-size:0.93rem;color:var(--muted);font-style:italic;line-height:1.8;margin-bottom:1.5rem;" data-en="Oracle Deck · Books · Affirmation Cards · Guides — all coming soon. Join the waitlist to be notified first." data-fr="Oracle · Livres · Cartes d'Affirmations · Guides — bientôt disponibles. Rejoignez la liste d'attente pour être notifiée en premier." data-ro="Oracle · Cărți · Carduri Afirmații · Ghiduri — în curând. Alătură-te listei de așteptare pentru a fi notificată prima.">Oracle Deck · Books · Affirmation Cards · Guides — all coming soon. Join the waitlist to be notified first.</p>
+      <button onclick="showPage('contact')" class="btn-gold" data-en="Join the Waitlist ✦" data-fr="Rejoindre la liste ✦" data-ro="Alătură-te listei ✦">Join the Waitlist ✦</button>
+    </div>
+  </div>
+</div><!-- /shop -->
+
+<!-- ══════════════════════════════════
+     ABOUT PAGE
+══════════════════════════════════ -->
+<div class="page" id="page-about">
+  <div class="page-hero" style="background:radial-gradient(ellipse 70% 60% at 50% 0%, rgba(200,112,138,0.2) 0%, transparent 65%), var(--night);">
+    <div class="page-hero-inner">
+      <span class="page-eyebrow" data-en="✦ The Soul Behind KAÏORA VISION ✦" data-fr="✦ L'Âme Derrière KAÏORA VISION ✦" data-ro="✦ Sufletul din Spatele KAÏORA VISION ✦">✦ The Soul Behind KAÏORA VISION ✦</span>
+      <h1 class="page-title" data-en="About <em>Me</em>" data-fr="À propos de <em>Moi</em>" data-ro="Despre <em>Mine</em>">About <em>Me</em></h1>
+      <p class="page-sub">KAÏORA VISION · Sacred Feminine · Creator & Guide</p>
+    </div>
+  </div>
+  <div class="about-content">
+    <div class="about-inner">
+      <div class="about-grid">
+        <div class="reveal">
+          <div class="about-photo">
+            <span class="about-photo-icon">🌹</span>
+            <span class="about-photo-hint" data-en="Your photo here" data-fr="Votre photo ici" data-ro="Fotografia ta aici">Your photo here</span>
+          </div>
+          <p class="about-note" data-en="💡 Replace with your own photo by editing the HTML file." data-fr="💡 Remplacez par votre propre photo en modifiant le fichier HTML." data-ro="💡 Înlocuiește cu propria ta fotografie editând fișierul HTML.">💡 Replace with your own photo by editing the HTML file.</p>
+        </div>
+        <div class="about-text reveal rd1">
+          <h2 data-en="I created KAÏORA VISION to bring <em>sacred tools</em> to every woman." data-fr="J'ai créé KAÏORA VISION pour apporter des <em>outils sacrés</em> à chaque femme." data-ro="Am creat KAÏORA VISION pentru a aduce <em>instrumente sacre</em> fiecărei femei.">I created KAÏORA VISION to bring <em>sacred tools</em> to every woman.</p>
+          <p data-en="KAÏORA VISION was born from my own journey of awakening — a moment when I realized the world needed more sacred spaces for women to come home to themselves. Through journals, oracle cards, books, affirmation cards, and guides, I offer pathways back to the self." data-fr="KAÏORA VISION est né de mon propre voyage d'éveil — un moment où j'ai réalisé que le monde avait besoin de plus d'espaces sacrés pour que les femmes reviennent à elles-mêmes." data-ro="KAÏORA VISION s-a născut din propria mea călătorie de trezire — un moment în care am realizat că lumea avea nevoie de mai multe spații sacre pentru ca femeile să se întoarcă la sine.">KAÏORA VISION was born from my own journey of awakening — a moment when I realized the world needed more sacred spaces for women to come home to themselves.</p>
+          <p data-en="Everything I create is trilingual — French, English, and Romanian — because the sacred feminine knows no borders. Whether you are in Montreal, Paris, Bucharest, or anywhere in the world, KAÏORA VISION is here for you." data-fr="Tout ce que je crée est trilingue — français, anglais et roumain — parce que le féminin sacré ne connaît pas de frontières. Que vous soyez à Montréal, Paris, Bucarest ou n'importe où dans le monde, KAÏORA VISION est là pour vous." data-ro="Tot ceea ce creez este trilingv — franceză, engleză și română — pentru că femininul sacru nu cunoaște granițe. Fie că ești în Montreal, Paris, București sau oriunde în lume, KAÏORA VISION este aici pentru tine.">Everything I create is trilingual — French, English, and Romanian — because the sacred feminine knows no borders.</p>
+          <div class="about-values">
+            <div class="about-value"><span class="av-icon">🌙</span><h4 data-en="Sacred" data-fr="Sacré" data-ro="Sacru">Sacred</h4><p data-en="Every product created with intention and love." data-fr="Chaque produit créé avec intention et amour." data-ro="Fiecare produs creat cu intenție și iubire.">Every product created with intention and love.</p></div>
+            <div class="about-value"><span class="av-icon">🌍</span><h4 data-en="Trilingual" data-fr="Trilingue" data-ro="Trilingv">Trilingual</h4><p data-en="FR · EN · RO — for women everywhere." data-fr="FR · EN · RO — pour les femmes partout." data-ro="FR · EN · RO — pentru femeile de pretutindeni.">FR · EN · RO — for women everywhere.</p></div>
+            <div class="about-value"><span class="av-icon">🔮</span><h4 data-en="Diverse" data-fr="Divers" data-ro="Diversificat">Diverse</h4><p data-en="Journals, Oracle, Books, Guides, Affirmations." data-fr="Journaux, Oracle, Livres, Guides, Affirmations." data-ro="Jurnale, Oracle, Cărți, Ghiduri, Afirmații.">Journals, Oracle, Books, Guides, Affirmations.</p></div>
+            <div class="about-value"><span class="av-icon">✨</span><h4 data-en="Accessible" data-fr="Accessible" data-ro="Accesibil">Accessible</h4><p data-en="Transformation available to every woman." data-fr="Transformation accessible à chaque femme." data-ro="Transformare disponibilă pentru fiecare femeie.">Transformation available to every woman.</p></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div><!-- /about -->
+
+<!-- ══════════════════════════════════
+     BLOG PAGE
+══════════════════════════════════ -->
+<div class="page" id="page-blog">
+  <div class="page-hero">
+    <div class="page-hero-inner">
+      <span class="page-eyebrow" data-en="✦ KAÏORA VISION Blog ✦" data-fr="✦ Blog KAÏORA VISION ✦" data-ro="✦ Blogul KAÏORA VISION ✦">✦ KAÏORA VISION Blog ✦</span>
+      <h1 class="page-title" data-en="Sacred <em>Words</em>" data-fr="Mots <em>Sacrés</em>" data-ro="Cuvinte <em>Sacre</em>">Sacred <em>Words</em></h1>
+      <p class="page-sub" data-en="Sacred Feminine · Self-Love · Archetypes · Rituals · Oracle · Healing" data-fr="Féminin Sacré · Amour de Soi · Archétypes · Rituels · Oracle · Guérison" data-ro="Feminin Sacru · Iubire de Sine · Arhetipuri · Ritualuri · Oracle · Vindecare">Sacred Feminine · Self-Love · Archetypes · Rituals · Oracle · Healing</p>
+    </div>
+  </div>
+  <div style="padding:4rem 2rem; background:var(--warm);">
+    <div class="blog-grid">
+      <div class="blog-card reveal"><div class="blog-top bt1"><span class="blog-emoji">🌙</span></div><div class="blog-body"><span class="blog-cat" data-en="Sacred Feminine" data-fr="Féminin Sacré" data-ro="Feminin Sacru">Sacred Feminine</span><h3 class="blog-title" data-en="The 4 Archetypes — Which One Is Calling You?" data-fr="Les 4 Archétypes — Lequel vous appelle ?" data-ro="Cele 4 Arhetipuri — Care te cheamă pe tine?">The 4 Archetypes — Which One Is Calling You?</h3><p class="blog-excerpt" data-en="The Maiden, the Mother, the Enchantress, the High Priestess. Each woman carries all four — but one is calling you right now..." data-fr="La Vierge, la Mère, la Sorcière, la Grande Prêtresse. Chaque femme porte les quatre — mais l'une vous appelle en ce moment..." data-ro="Fecioara, Mama, Vrăjitoarea, Marea Preoteasă. Fiecare femeie le poartă pe toate patru...">The Maiden, the Mother, the Enchantress, the High Priestess. Each woman carries all four — but one is calling you right now...</p><div class="blog-footer"><span class="blog-meta" data-en="5 min read" data-fr="5 min" data-ro="5 min">5 min read</span><a href="#" class="blog-read" data-en="Read →" data-fr="Lire →" data-ro="Citește →">Read →</a></div></div></div>
+
+      <div class="blog-card reveal rd1"><div class="blog-top bt2"><span class="blog-emoji">🌹</span></div><div class="blog-body"><span class="blog-cat" data-en="Self-Love" data-fr="Amour de Soi" data-ro="Iubire de Sine">Self-Love</span><h3 class="blog-title" data-en="Why Self-Love Is Not Selfish — It's Sacred" data-fr="L'amour de soi n'est pas égoïste — c'est sacré" data-ro="Iubirea de sine nu este egoism — este sacră">Why Self-Love Is Not Selfish — It's Sacred</h3><p class="blog-excerpt" data-en="We were taught that putting ourselves last was noble. But what if the most revolutionary act was to love yourself first?" data-fr="On nous a appris que se mettre en dernier était noble. Et si l'acte le plus révolutionnaire était de s'aimer en premier ?" data-ro="Am fost învățați că a ne pune pe ultimul loc era nobil. Dar dacă cel mai revoluționar act era să te iubești mai întâi?">We were taught that putting ourselves last was noble. But what if the most revolutionary act was to love yourself first?</p><div class="blog-footer"><span class="blog-meta" data-en="7 min read" data-fr="7 min" data-ro="7 min">7 min read</span><a href="#" class="blog-read" data-en="Read →" data-fr="Lire →" data-ro="Citește →">Read →</a></div></div></div>
+
+      <div class="blog-card reveal rd2"><div class="blog-top bt3"><span class="blog-emoji">🔮</span></div><div class="blog-body"><span class="blog-cat" data-en="Oracle" data-fr="Oracle" data-ro="Oracle">Oracle</span><h3 class="blog-title" data-en="How to Work With an Oracle Deck — A Beginner's Guide" data-fr="Comment travailler avec un oracle — Guide pour débutantes" data-ro="Cum să lucrezi cu un pachet oracle — Ghid pentru începători">How to Work With an Oracle Deck — A Beginner's Guide</h3><p class="blog-excerpt" data-en="Oracle cards are not about predicting the future. They are mirrors — reflecting back your inner wisdom when you are ready to listen." data-fr="Les cartes oracle ne servent pas à prédire l'avenir. Ce sont des miroirs — qui reflètent votre sagesse intérieure quand vous êtes prête à écouter." data-ro="Cărțile oracle nu sunt despre a prezice viitorul. Sunt oglinzi — care reflectă înțelepciunea ta interioară.">Oracle cards are not about predicting the future. They are mirrors of your inner wisdom.</p><div class="blog-footer"><span class="blog-meta" data-en="6 min read" data-fr="6 min" data-ro="6 min">6 min read</span><a href="#" class="blog-read" data-en="Read →" data-fr="Lire →" data-ro="Citește →">Read →</a></div></div></div>
+
+      <div class="blog-card reveal rd3"><div class="blog-top bt4"><span class="blog-emoji">🌿</span></div><div class="blog-body"><span class="blog-cat" data-en="Healing" data-fr="Guérison" data-ro="Vindecare">Healing</span><h3 class="blog-title" data-en="The Mother Wound — How to Begin Healing" data-fr="La Blessure Maternelle — Comment commencer à guérir" data-ro="Rana Maternă — Cum să începi vindecarea">The Mother Wound — How to Begin Healing</h3><p class="blog-excerpt" data-en="Many women carry an invisible wound passed down through generations. Understanding it is the first step to healing." data-fr="Beaucoup de femmes portent une blessure invisible transmise à travers les générations. La comprendre est le premier pas." data-ro="Multe femei poartă o rană invizibilă transmisă de-a lungul generațiilor. Înțelegerea ei este primul pas.">Many women carry an invisible wound passed down through generations.</p><div class="blog-footer"><span class="blog-meta" data-en="8 min read" data-fr="8 min" data-ro="8 min">8 min read</span><a href="#" class="blog-read" data-en="Read →" data-fr="Lire →" data-ro="Citește →">Read →</a></div></div></div>
+
+      <div class="blog-card reveal rd1"><div class="blog-top bt5"><span class="blog-emoji">🔥</span></div><div class="blog-body"><span class="blog-cat" data-en="Empowerment" data-fr="Empowerment" data-ro="Împuternicire">Empowerment</span><h3 class="blog-title" data-en="Reclaiming Your Sacred Anger" data-fr="Récupérer Votre Colère Sacrée" data-ro="Reclamând Mânia Ta Sacră">Reclaiming Your Sacred Anger</h3><p class="blog-excerpt" data-en="Anger is not an ugly emotion. In the sacred feminine tradition, it is a compass, a signal, a fire that points toward what matters most." data-fr="La colère n'est pas une émotion laide. Dans la tradition du féminin sacré, c'est une boussole, un signal, un feu." data-ro="Furia nu este o emoție urâtă. În tradiția femininului sacru, este o busolă, un semnal, un foc.">Anger is not ugly. In the sacred feminine tradition, it is a compass and a fire.</p><div class="blog-footer"><span class="blog-meta" data-en="6 min read" data-fr="6 min" data-ro="6 min">6 min read</span><a href="#" class="blog-read" data-en="Read →" data-fr="Lire →" data-ro="Citește →">Read →</a></div></div></div>
+
+      <div class="blog-card reveal rd2"><div class="blog-top bt6"><span class="blog-emoji">✨</span></div><div class="blog-body"><span class="blog-cat" data-en="Rituals" data-fr="Rituels" data-ro="Ritualuri">Rituals</span><h3 class="blog-title" data-en="5 Moon Rituals to Connect With Your Feminine Cycle" data-fr="5 Rituels Lunaires pour Votre Cycle Féminin" data-ro="5 Ritualuri Lunare pentru Ciclul Tău Feminin">5 Moon Rituals to Connect With Your Feminine Cycle</h3><p class="blog-excerpt" data-en="The moon has guided women for thousands of years. Here are five simple rituals to align your inner world with the lunar cycle." data-fr="La lune guide les femmes depuis des millénaires. Voici cinq rituels simples pour s'aligner avec le cycle lunaire." data-ro="Luna a ghidat femeile de mii de ani. Iată cinci ritualuri simple pentru a te alinia cu ciclul lunar.">The moon has guided women for thousands of years. Here are five simple rituals.</p><div class="blog-footer"><span class="blog-meta" data-en="5 min read" data-fr="5 min" data-ro="5 min">5 min read</span><a href="#" class="blog-read" data-en="Read →" data-fr="Lire →" data-ro="Citește →">Read →</a></div></div></div>
+    </div>
+  </div>
+</div><!-- /blog -->
+
+<!-- ══════════════════════════════════
+     CONTACT PAGE
+══════════════════════════════════ -->
+<div class="page" id="page-contact">
+  <div class="page-hero">
+    <div class="page-hero-inner">
+      <span class="page-eyebrow" data-en="✦ KAÏORA VISION ✦" data-fr="✦ KAÏORA VISION ✦" data-ro="✦ KAÏORA VISION ✦">✦ KAÏORA VISION ✦</span>
+      <h1 class="page-title" data-en="Say <em>Hello</em>" data-fr="Dites <em>Bonjour</em>" data-ro="Spune <em>Bună</em>">Say <em>Hello</em></h1>
+      <p class="page-sub" data-en="Questions · Collaboration · Waitlist · Share Your Experience" data-fr="Questions · Collaboration · Liste d'attente · Partager votre expérience" data-ro="Întrebări · Colaborare · Listă · Împărtășește experiența">Questions · Collaboration · Waitlist · Share Your Experience</p>
+    </div>
+  </div>
+  <div class="contact-content">
+    <div class="contact-inner">
+      <div class="contact-grid">
+        <div class="reveal">
+          <h3 data-en="I'd love to hear from you." data-fr="J'adorerais avoir de vos nouvelles." data-ro="Mi-ar plăcea să aud de la tine.">I'd love to hear from you.</h3>
+          <p data-en="Whether you have a question, want to join the waitlist for new KAÏORA VISION products, or simply want to share your experience — reach out." data-fr="Que vous ayez une question, souhaitiez rejoindre la liste d'attente pour les nouveaux produits KAÏORA VISION, ou simplement partager votre expérience — contactez-nous." data-ro="Fie că ai o întrebare, vrei să te alături listei de așteptare pentru noile produse KAÏORA VISION, sau pur și simplu vrei să împărtășești experiența ta — contactează-mă.">Whether you have a question, want to join the waitlist for new KAÏORA VISION products, or simply want to share your experience — reach out.</p>
+          <div class="contact-item" style="margin-top:1.5rem;">
+            <span class="ci-icon">📧</span>
+            <div><strong>Email</strong><p>hello@kaioravision.com</p></div>
+          </div>
+          <div class="contact-item">
+            <span class="ci-icon">🌍</span>
+            <div><strong data-en="Languages" data-fr="Langues" data-ro="Limbi">Languages</strong><p data-en="French · English · Romanian" data-fr="Français · Anglais · Roumain" data-ro="Franceză · Engleză · Română">French · English · Romanian</p></div>
+          </div>
+          <div class="contact-item">
+            <span class="ci-icon">📱</span>
+            <div><strong>Instagram</strong><p>@kaioravision</p></div>
+          </div>
+        </div>
+        <div class="reveal rd1">
+          <div class="form-group"><label class="form-label" data-en="Your Name" data-fr="Votre Nom" data-ro="Numele Tău">Your Name</label><input class="form-input" type="text" placeholder="..."></div>
+          <div class="form-group"><label class="form-label" data-en="Your Email" data-fr="Votre Email" data-ro="Email-ul Tău">Your Email</label><input class="form-input" type="email" placeholder="..."></div>
+          <div class="form-group">
+            <label class="form-label" data-en="Subject" data-fr="Sujet" data-ro="Subiect">Subject</label>
+            <select class="form-select">
+              <option data-en="Question about a journal" data-fr="Question sur un journal" data-ro="Întrebare despre un jurnal">Question about a journal</option>
+              <option data-en="Oracle Deck waitlist" data-fr="Liste d'attente Oracle" data-ro="Listă așteptare Oracle">Oracle Deck waitlist</option>
+              <option data-en="Books / Guides waitlist" data-fr="Liste d'attente Livres / Guides" data-ro="Listă așteptare Cărți / Ghiduri">Books / Guides waitlist</option>
+              <option data-en="Affirmation Cards waitlist" data-fr="Liste d'attente Cartes" data-ro="Listă așteptare Carduri">Affirmation Cards waitlist</option>
+              <option data-en="Collaboration" data-fr="Collaboration" data-ro="Colaborare">Collaboration</option>
+              <option data-en="Share my experience" data-fr="Partager mon expérience" data-ro="Împărtășesc experiența">Share my experience</option>
+            </select>
+          </div>
+          <div class="form-group"><label class="form-label" data-en="Message" data-fr="Message" data-ro="Mesaj">Message</label><textarea class="form-textarea" placeholder="..."></textarea></div>
+          <button class="form-submit" data-en="Send with Love ✦" data-fr="Envoyer avec Amour ✦" data-ro="Trimite cu Dragoste ✦">Send with Love ✦</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div><!-- /contact -->
+
+<!-- ══ FOOTER ══ -->
+<footer class="footer">
+  <div class="footer-inner">
+    <div class="footer-brand">
+      <button class="fb-logo" onclick="showPage('home')">KA<span class="accent">Ï</span>ORA VISION<span class="fb-sub">Sacred Feminine</span></button>
+      <p data-en="Sacred tools for women everywhere. Journals · Oracle · Books · Affirmation Cards · Guides. Trilingual FR · EN · RO." data-fr="Outils sacrés pour les femmes partout. Journaux · Oracle · Livres · Cartes · Guides. Trilingue FR · EN · RO." data-ro="Instrumente sacre pentru femei de pretutindeni. Jurnale · Oracle · Cărți · Carduri · Ghiduri. Trilingv FR · EN · RO.">Sacred tools for women everywhere. Journals · Oracle · Books · Affirmation Cards · Guides. Trilingual FR · EN · RO.</p>
+    </div>
+    <div class="footer-col">
+      <h4 data-en="Shop" data-fr="Boutique" data-ro="Magazin">Shop</h4>
+      <button onclick="showPage('shop')">📔 Journals</button>
+      <button onclick="showPage('shop')">🔮 Oracle Deck</button>
+      <button onclick="showPage('shop')">📚 Books</button>
+      <button onclick="showPage('shop')">🃏 Affirmation Cards</button>
+      <button onclick="showPage('shop')">📋 Guides</button>
+    </div>
+    <div class="footer-col">
+      <h4>KAÏORA VISION</h4>
+      <button onclick="showPage('about')" data-en="About Me" data-fr="À propos" data-ro="Despre Mine">About Me</button>
+      <button onclick="showPage('blog')" data-en="Blog" data-fr="Blog" data-ro="Blog">Blog</button>
+      <button onclick="showPage('contact')" data-en="Contact" data-fr="Contact" data-ro="Contact">Contact</button>
+      <button onclick="showPage('contact')" data-en="Waitlist" data-fr="Liste d'attente" data-ro="Listă așteptare">Waitlist</button>
+    </div>
+    <div class="footer-col">
+      <h4 data-en="Language" data-fr="Langue" data-ro="Limbă">Language</h4>
+      <button onclick="setLang('en')">🇬🇧 English</button>
+      <button onclick="setLang('fr')">🇫🇷 Français</button>
+      <button onclick="setLang('ro')">🇷🇴 Română</button>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <p>© 2025 KAÏORA VISION · Sacred Feminine</p>
+    <p data-en="✦ You are whole. You have always been whole. ✦" data-fr="✦ Tu es entière. Tu as toujours été entière. ✦" data-ro="✦ Ești întreagă. Ai fost mereu întreagă. ✦">✦ You are whole. You have always been whole. ✦</p>
+  </div>
+</footer>
+
+<script>
+// ── PAGE NAVIGATION ──
+function showPage(name) {
+  document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+  document.getElementById('page-' + name).classList.add('active');
+  window.scrollTo({ top:0, behavior:'smooth' });
+  setTimeout(triggerReveal, 100);
+}
+
+// ── LANGUAGE ──
+let currentLang = 'en';
+function setLang(lang) {
+  currentLang = lang;
+  document.querySelectorAll('.lang-btn').forEach(b => b.classList.remove('active'));
+  document.querySelector(`.lang-btn[onclick="setLang('${lang}')"]`).classList.add('active');
+  document.querySelectorAll('[data-' + lang + ']').forEach(el => {
+    const val = el.getAttribute('data-' + lang);
+    if (!val) return;
+    if (el.tagName === 'INPUT' || el.tagName === 'TEXTAREA') el.placeholder = val;
+    else if (el.tagName === 'OPTION') el.textContent = val;
+    else el.innerHTML = val;
+  });
+}
+
+// ── SHOP FILTER ──
+function filterShop(cat) {
+  document.querySelectorAll('[data-cat]').forEach(c => {
+    c.style.display = (cat === 'all' || c.dataset.cat === cat) ? 'block' : 'none';
+  });
+  document.querySelectorAll('[id^="filter-"]').forEach(b => {
+    b.className = 'prod-btn';
+    b.style.cssText = 'background:var(--warm);color:var(--muted);border:1px solid rgba(0,0,0,0.1);';
+  });
+  const activeBtn = document.getElementById('filter-' + cat);
+  if (activeBtn) { activeBtn.className = 'prod-btn pb-gold'; activeBtn.style.cssText = ''; }
+}
+
+// ── SCROLL NAV ──
+window.addEventListener('scroll', () => {
+  document.getElementById('mainNav').classList.toggle('scrolled', window.scrollY > 60);
+});
+
+// ── REVEAL ──
+function triggerReveal() {
+  const obs = new IntersectionObserver(entries => {
+    entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
+  }, { threshold: 0.1 });
+  document.querySelectorAll('.reveal:not(.visible)').forEach(el => obs.observe(el));
+}
+triggerReveal();
+
+// ── MOBILE MENU ──
+function toggleMobileMenu() {
+  const links = document.querySelector('.nav-links');
+  if (links.style.display === 'flex') {
+    links.style.display = 'none';
+  } else {
+    Object.assign(links.style, {
+      display:'flex', flexDirection:'column', position:'absolute',
+      top:'100%', left:'0', right:'0', background:'rgba(9,7,13,0.98)',
+      padding:'1.5rem 2rem', borderBottom:'1px solid rgba(201,168,76,0.12)', gap:'1rem'
+    });
+  }
+}
+</script>
+</body>
+</html>
